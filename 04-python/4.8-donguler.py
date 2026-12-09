@@ -1,6 +1,6 @@
 # döngüler (for, while)
 
-# enumerate: eleman + sıra numarasıyla
+# enumerate: eleman ve sıra numarasıyla
 for i, meyve in enumerate(["elma", "armut", "muz"], start=1):
     print(i, meyve)
 
@@ -21,7 +21,7 @@ for i in range(1, 8):
     print(i, end=" ")
 print()
 
-# while + break
+# while ve break
 sayac = 0
 while True:
     sayac += 1
@@ -30,7 +30,7 @@ while True:
 print("Sayaç:", sayac)
 
 
-gorevler = ["Kod yaz", "Test et", "Yayınla"]
+gorevler = ["Kod yaz", "Test et", "Yayinla"]
 while gorevler:
     yapilan = gorevler.pop(0)  
     print("Tamamlandı:", yapilan)
