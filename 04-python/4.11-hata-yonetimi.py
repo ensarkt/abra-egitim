@@ -2,7 +2,7 @@
 
 def yas_kontrol(yas):
     if yas < 0 or yas >= 120:
-        raise ValueError("Yaş bu değeri alamaz.")   # hatayı kendin fırlat
+        raise ValueError("Yaş bu değeri alamaz.")   # hatayı kendin olstur
     return yas
 
 for deger in ["5", "abc", "0"]:
@@ -14,7 +14,7 @@ for deger in ["5", "abc", "0"]:
     except ZeroDivisionError:
         print(deger, "-> ZeroDivisionError: sıfıra bölünemez")
     else:
-        print(deger, "-> sonuç:", sonuc)         # sadece hata yoksa çalışır
+        print(deger, "-> sonuç:", sonuc)      # hata yoksa çalışır
     finally:
         print("  (finally her durumda çalışır)")
 
