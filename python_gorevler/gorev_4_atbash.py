@@ -1,16 +1,10 @@
-"""
-Görev 4: Türkçe Karakter Destekli Atbash Şifreleme
-Türk alfabesi (29 harf) ters sırayla eşlenir: a<->z, b<->y, c<->v ...
-Büyük/küçük harf korunur; boşluk, rakam ve noktalama işaretleri değişmez.
-Atbash kendi tersidir: aynı eşleme hem şifreler hem çözer.
-"""
+"""Görev 4: Türkçe Karakter Destekli Atbash Şifreleme"""
 import time
 from datetime import datetime
 
 KUCUK = "abcçdefgğhıijklmnoöprsştuüvyz"
 BUYUK = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"
 
-# Her harfin ters sıradaki karşılığı
 ESLEME = {}
 for alfabe in (KUCUK, BUYUK):
     for i, harf in enumerate(alfabe):
