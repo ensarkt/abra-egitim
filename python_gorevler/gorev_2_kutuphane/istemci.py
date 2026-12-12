@@ -1,4 +1,6 @@
 """GÖREV 2 - İSTEMCİ (PyQt5 arayüzü + ZeroMQ REQ)"""
+# ONCE SUNUCU.PY YI CALISTIRMAN LAZIM !!!!!!!
+
 import sys
 import zmq
 from PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QLineEdit, QPushButton,
