@@ -1,8 +1,4 @@
-"""
-GÖREV 2 - SUNUCU (ZeroMQ REP)
-Kitap ve ödünç bilgileri ornek.json dosyasında tutulur.
-Çalıştırma: python sunucu.py
-"""
+"""GÖREV 2 - SUNUCU (ZeroMQ REP)"""
 import json
 import os
 import zmq
@@ -10,7 +6,7 @@ import zmq
 DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ornek.json")
 PORT = 5555
 
-# ornek.json yoksa bu veriyle oluşturulur
+# ornek.json yoksa bu veriyle oluşturuyo
 ORNEK_VERI = {
     "kitaplar": [
         {"ad": "Suç ve Ceza", "yazar": "Dostoyevski", "isbn": "111", "adet": 3, "mevcut": 3},
