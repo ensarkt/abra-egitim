@@ -1,9 +1,4 @@
-"""
-Görev 3: Metin Analizi, Kelime Arama ve Değiştirme
-Metni (dosyadan ya da elle girilen) analiz eder: kelime sayısı, en sık
-kelime, cümle sayısı, ortalama kelime uzunluğu. Kelime arar, istenirse
-değiştirir. Sonuçlar ve süreler operation_report.txt dosyasına yazılır.
-"""
+"""Görev 3: Metin Analizi, Kelime Arama ve Değiştirme"""
 import re
 import time
 from collections import Counter
