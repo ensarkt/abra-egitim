@@ -1,4 +1,6 @@
 """GÖREV 2 - SUNUCU (ZeroMQ REP)"""
+# ONCE BUNU CALISTIR SONRA ISTEMCIYI CALISTIR 
+
 import json
 import os
 import zmq
