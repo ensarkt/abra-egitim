@@ -1,0 +1,26 @@
+{
+  "kitaplar": [
+    {
+      "ad": "Suç ve Ceza",
+      "yazar": "Dostoyevski",
+      "isbn": "111",
+      "adet": 3,
+      "mevcut": 3
+    },
+    {
+      "ad": "Sefiller",
+      "yazar": "Victor Hugo",
+      "isbn": "222",
+      "adet": 2,
+      "mevcut": 2
+    },
+    {
+      "ad": "Simyacı",
+      "yazar": "Paulo Coelho",
+      "isbn": "333",
+      "adet": 1,
+      "mevcut": 1
+    }
+  ],
+  "oduncler": []
+}
