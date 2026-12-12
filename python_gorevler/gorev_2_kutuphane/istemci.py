@@ -1,8 +1,4 @@
-"""
-GÖREV 2 - İSTEMCİ (PyQt5 arayüzü + ZeroMQ REQ)
-Tüm işlemler JSON olarak sunucuya gönderilir. Önce sunucu.py çalışmalı.
-Çalıştırma: python istemci.py
-"""
+"""GÖREV 2 - İSTEMCİ (PyQt5 arayüzü + ZeroMQ REQ)"""
 import sys
 import zmq
 from PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QLineEdit, QPushButton,
@@ -10,7 +6,6 @@ from PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QLineEdit, QPushButt
                              QVBoxLayout, QHBoxLayout)
 
 ADRES = "tcp://localhost:5555"
-
 
 def satir(*parcalar):
     """Verilen widget'ları yan yana dizen bir satır döndürür."""
