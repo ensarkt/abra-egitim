@@ -1,4 +1,5 @@
 """GÖREV 2 - İSTEMCİ (PyQt5 arayüzü + ZeroMQ REQ)"""
+
 # ONCE SUNUCU.PY YI CALISTIRMAN LAZIM !!!!!!!
 
 import sys
@@ -20,7 +21,7 @@ def satir(*parcalar):
 class Pencere(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Kütüphane Yönetim Sistemi")
+        self.setWindowTitle("Ensar'ın Kütüphane sistemi")
         self.resize(760, 520)
         self.context = zmq.Context()
 
@@ -87,7 +88,7 @@ class Pencere(QWidget):
             soket.send_json(istek)
             return soket.recv_json()
         except zmq.Again:
-            return {"basarili": False,
+            return {"basarilimi": False,
                     "hata": "Sunucudan cevap gelmedi. Sunucu çalışıyor mu?"}
         finally:
             soket.close()
@@ -95,7 +96,7 @@ class Pencere(QWidget):
     def gonder(self, istek):
         """İsteği yollar. Hata varsa uyarı kutusu açar ve None döndürür."""
         cevap = self.istek_gonder(istek)
-        if not cevap["basarili"]:
+        if not cevap["basarilimi"]:
             QMessageBox.warning(self, "Hata", cevap["hata"])
             return None
         return cevap
