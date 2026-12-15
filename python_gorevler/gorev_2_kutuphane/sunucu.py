@@ -34,7 +34,7 @@ def yukle():
 
 # ---------- Yardımcılar ----------
 def hata(mesaj):
-    return {"basarili": False, "hata": mesaj}
+    return {"basarilimi": False, "hata": mesaj}
 
 
 def kitap_bul(veri, isbn):
@@ -46,14 +46,14 @@ def kitap_bul(veri, isbn):
 
 # ---------- İşlemler ----------
 def listele(istek, veri):
-    return {"basarili": True, "kitaplar": veri["kitaplar"]}
+    return {"basarilimi": True, "kitaplar": veri["kitaplar"]}
 
 
 def ara(istek, veri):
     kelime = istek["kelime"].strip().lower()      # boş kelime her şeyle eşleşir
     bulunanlar = [k for k in veri["kitaplar"]
                   if kelime in k["ad"].lower() or kelime in k["yazar"].lower()]
-    return {"basarili": True, "kitaplar": bulunanlar}
+    return {"basarilimi": True, "kitaplar": bulunanlar}
 
 
 def ekle(istek, veri):
@@ -72,7 +72,7 @@ def ekle(istek, veri):
     veri["kitaplar"].append({"ad": ad, "yazar": yazar, "isbn": isbn,
                              "adet": adet, "mevcut": adet})
     kaydet(veri)
-    return {"basarili": True, "mesaj": f"'{ad}' eklendi."}
+    return {"basarilimi": True, "mesaj": f"'{ad}' eklendi."}
 
 
 def odunc_al(istek, veri):
@@ -90,7 +90,7 @@ def odunc_al(istek, veri):
     kitap["mevcut"] -= 1
     veri["oduncler"].append({"isbn": isbn, "uye": uye})
     kaydet(veri)
-    return {"basarili": True, "mesaj": f"'{kitap['ad']}' {uye} adına ödünç verildi."}
+    return {"basarilimi": True, "mesaj": f"'{kitap['ad']}' {uye} adına ödünç verildi."}
 
 
 def iade_et(istek, veri):
@@ -104,7 +104,7 @@ def iade_et(istek, veri):
     kitap = kitap_bul(veri, isbn)
     kitap["mevcut"] += 1
     kaydet(veri)
-    return {"basarili": True, "mesaj": f"'{kitap['ad']}' iade alındı."}
+    return {"basarilimi": True, "mesaj": f"'{kitap['ad']}' iade alındı."}
 
 
 # gelen "islem" adına göre çalışacak fonksiyon
