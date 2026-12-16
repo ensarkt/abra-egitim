@@ -25,13 +25,13 @@ class Pencere(QWidget):
         self.resize(760, 520)
         self.context = zmq.Context()
 
-        # --- Arama satırı ---
+        # ARAMA SATIRI
         self.arama = QLineEdit()
         self.arama.setPlaceholderText("Kitap adı veya yazar ara...")
         ara_butonu = QPushButton("Ara")
         hepsi_butonu = QPushButton("Tümünü Göster")
 
-        # --- Kitap tablosu ---
+        # ANA TABLO
         self.tablo = QTableWidget()
         self.tablo.setColumnCount(5)
         self.tablo.setHorizontalHeaderLabels(["Ad", "Yazar", "ISBN", "Toplam", "Mevcut"])
@@ -39,13 +39,13 @@ class Pencere(QWidget):
         self.tablo.setSelectionBehavior(QTableWidget.SelectRows)
         self.tablo.horizontalHeader().setStretchLastSection(True)
 
-        # --- Ödünç / iade satırı ---
+        # ODUNC / IADE SATIRI
         self.uye = QLineEdit()
         self.uye.setPlaceholderText("Üye adı")
         odunc_butonu = QPushButton("Ödünç Al")
         iade_butonu = QPushButton("İade Et")
 
-        # --- Kitap ekleme satırı ---
+        # KITAP EKLEME SATIRI
         self.ad = QLineEdit()
         self.ad.setPlaceholderText("Kitap adı")
         self.yazar = QLineEdit()
@@ -56,7 +56,7 @@ class Pencere(QWidget):
         self.adet.setRange(1, 1000)
         ekle_butonu = QPushButton("Kitap Ekle")
 
-        # --- Hepsini alt alta diz ---
+        # USTTE YAZILANLARI ALT ALTA DIZIYOR 
         ana = QVBoxLayout()
         ana.addWidget(QLabel("Kitap ara / listele"))
         ana.addLayout(satir(self.arama, ara_butonu, hepsi_butonu))
@@ -67,7 +67,7 @@ class Pencere(QWidget):
         ana.addLayout(satir(self.ad, self.yazar, self.isbn, self.adet, ekle_butonu))
         self.setLayout(ana)
 
-        # --- Butonları metotlara bağla (parantezsiz!) ---
+        # BUTONLARIN ISLEVSELLIGI
         ara_butonu.clicked.connect(self.ara)
         self.arama.returnPressed.connect(self.ara)
         hepsi_butonu.clicked.connect(self.listele)
@@ -77,7 +77,7 @@ class Pencere(QWidget):
 
         self.listele()
 
-    # ------------------------------------------------ ZeroMQ
+    # ZeroMQ SUNUCU BAGLANTILARI
     def istek_gonder(self, istek):
         """Her istekte yeni REQ soketi açar. 3 sn cevap gelmezse vazgeçer."""
         soket = self.context.socket(zmq.REQ)
@@ -88,7 +88,7 @@ class Pencere(QWidget):
             soket.send_json(istek)
             return soket.recv_json()
         except zmq.Again:
-            return {"basarilimi": False,
+            return {"basarili": False,
                     "hata": "Sunucudan cevap gelmedi. Sunucu çalışıyor mu?"}
         finally:
             soket.close()
@@ -96,19 +96,19 @@ class Pencere(QWidget):
     def gonder(self, istek):
         """İsteği yollar. Hata varsa uyarı kutusu açar ve None döndürür."""
         cevap = self.istek_gonder(istek)
-        if not cevap["basarilimi"]:
+        if not cevap["basarili"]:
             QMessageBox.warning(self, "Hata", cevap["hata"])
             return None
         return cevap
 
-    # ------------------------------------------------ Tablo
+    # TABLO
     def tabloyu_doldur(self, kitaplar):
         self.tablo.setRowCount(len(kitaplar))
         for s, kitap in enumerate(kitaplar):
             for sutun, alan in enumerate(["ad", "yazar", "isbn", "adet", "mevcut"]):
                 self.tablo.setItem(s, sutun, QTableWidgetItem(str(kitap[alan])))
 
-    # ------------------------------------------------ Butonların işlemleri
+    # BUTONLARIN İSSLEMLERİ
     def listele(self):
         self.arama.clear()
         cevap = self.gonder({"islem": "listele"})
