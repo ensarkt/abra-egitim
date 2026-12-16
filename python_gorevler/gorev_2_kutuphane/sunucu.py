@@ -8,7 +8,7 @@ import zmq
 DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ornek.json")
 PORT = 5555
 
-# ornek.json yoksa bu veriyle oluşturuyo
+# ornek.json YOKSA bu veriyle oluşturuyor
 ORNEK_VERI = {
     "kitaplar": [
         {"ad": "Suç ve Ceza", "yazar": "Dostoyevski", "isbn": "111", "adet": 3, "mevcut": 3},
@@ -19,7 +19,7 @@ ORNEK_VERI = {
 }
 
 
-# ---------- Dosya ----------
+# DOSYA KISMI
 def kaydet(veri):
     with open(DOSYA, "w", encoding="utf-8") as f:
         json.dump(veri, f, ensure_ascii=False, indent=2)
@@ -32,9 +32,9 @@ def yukle():
         return json.load(f)
 
 
-# ---------- Yardımcılar ----------
+# YARDIMCI FONKSIYONLAR
 def hata(mesaj):
-    return {"basarilimi": False, "hata": mesaj}
+    return {"basarili": False, "hata": mesaj}
 
 
 def kitap_bul(veri, isbn):
@@ -44,16 +44,16 @@ def kitap_bul(veri, isbn):
     return None
 
 
-# ---------- İşlemler ----------
+# ISLEMLER
 def listele(istek, veri):
-    return {"basarilimi": True, "kitaplar": veri["kitaplar"]}
+    return {"basarili": True, "kitaplar": veri["kitaplar"]}
 
 
 def ara(istek, veri):
     kelime = istek["kelime"].strip().lower()      # boş kelime her şeyle eşleşir
     bulunanlar = [k for k in veri["kitaplar"]
                   if kelime in k["ad"].lower() or kelime in k["yazar"].lower()]
-    return {"basarilimi": True, "kitaplar": bulunanlar}
+    return {"basarili": True, "kitaplar": bulunanlar}
 
 
 def ekle(istek, veri):
@@ -72,7 +72,7 @@ def ekle(istek, veri):
     veri["kitaplar"].append({"ad": ad, "yazar": yazar, "isbn": isbn,
                              "adet": adet, "mevcut": adet})
     kaydet(veri)
-    return {"basarilimi": True, "mesaj": f"'{ad}' eklendi."}
+    return {"basarili": True, "mesaj": f"'{ad}' eklendi."}
 
 
 def odunc_al(istek, veri):
@@ -90,7 +90,7 @@ def odunc_al(istek, veri):
     kitap["mevcut"] -= 1
     veri["oduncler"].append({"isbn": isbn, "uye": uye})
     kaydet(veri)
-    return {"basarilimi": True, "mesaj": f"'{kitap['ad']}' {uye} adına ödünç verildi."}
+    return {"basarili": True, "mesaj": f"'{kitap['ad']}' {uye} adına ödünç verildi."}
 
 
 def iade_et(istek, veri):
@@ -104,10 +104,10 @@ def iade_et(istek, veri):
     kitap = kitap_bul(veri, isbn)
     kitap["mevcut"] += 1
     kaydet(veri)
-    return {"basarilimi": True, "mesaj": f"'{kitap['ad']}' iade alındı."}
+    return {"basarili": True, "mesaj": f"'{kitap['ad']}' iade alındı."}
 
 
-# gelen "islem" adına göre çalışacak fonksiyon
+# gelen "islem" adına göre çalışcak fonksiyon
 ISLEMLER = {
     "listele": listele,
     "ara": ara,
@@ -117,7 +117,7 @@ ISLEMLER = {
 }
 
 
-# ---------- Ana döngü ----------
+# MAIN DONGU
 def main():
     veri = yukle()
 
@@ -135,7 +135,7 @@ def main():
             istek = socket.recv_json()
             print("Gelen:", istek)
             cevap = ISLEMLER[istek["islem"]](istek, veri)
-        except Exception as e:                  # bozuk/eksik istek sunucuyu çökertmesin
+        except Exception as e:                  # bozuk / eksik istek sunucuyu çökertmesin die
             cevap = hata(f"Geçersiz istek: {e!r}")
         socket.send_json(cevap)
 
