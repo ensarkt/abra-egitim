@@ -33,7 +33,6 @@ def analiz_et(metin):
 
 
 def kelime_deseni(kelime):
-    """Tam kelime eşleşmesi, büyük/küçük harf fark etmez."""
     return re.compile(r"\b" + re.escape(kelime) + r"\b", re.IGNORECASE)
 
 
@@ -42,7 +41,6 @@ def kelime_say(metin, kelime):
 
 
 def kelime_degistir(metin, kelime, yeni):
-    """(yeni metin, değiştirilen sayı) döndürür."""
     return kelime_deseni(kelime).subn(lambda eslesme: yeni, metin)
 
 
@@ -53,7 +51,7 @@ def sureli(fonksiyon, *args):
 
 
 def metni_al():
-    yol = input("Metin dosyasının yolu (boş bırakırsan metni kendin yazarsın): ").strip()
+    yol = input("Metin dosyanin yolu (boş birakirsan metni kendin yazarsin): ").strip()
     if yol == "":
         return input("Metni yaz: "), "(elle girildi)"
     try:
@@ -107,7 +105,7 @@ def main():
 
     # 4) Rapor
     with open(RAPOR, "w", encoding="utf-8") as f:
-        f.write("METİN İŞLEM RAPORU\n")
+        f.write("İŞLEMLERİN RAPORU\n")
         f.write("==================\n")
         f.write(f"Kaynak: {kaynak}\n\n")
         f.write(f"Toplam kelime sayısı     : {analiz['kelime_sayisi']}\n")
